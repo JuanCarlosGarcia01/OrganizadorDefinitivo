@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Organizador personal para finanzas, rutina, gimnasio y alimentación."
+    />
+    <meta id="metaColorTema" name="theme-color" content="#f6f3ed" />
+    <title>Tatu Organizador</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+
+  <body>
+    <!-- Acceso y registro -->
+    <section class="pantalla-auth" id="pantallaAuth">
+      <div class="auth-marca">
+        <div>
+          <div class="auth-logo">TO</div>
+          <p class="auth-mini">ORGANIZACIÓN PERSONAL</p>
+          <h1>Todo tu día,<br />en un solo lugar.</h1>
+          <p class="auth-descripcion">
+            Finanzas, rutina, entrenamiento y alimentación. Tus datos son
+            privados y cada cuenta tiene su propio espacio.
+          </p>
+        </div>
+
+        <div class="auth-frase">Ordená hoy. Avanzá mañana.</div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-caja">
+          <div class="auth-pestanas" role="tablist" aria-label="Acceso a la cuenta">
+            <button
+              class="auth-pestana activa"
+              type="button"
+              data-modo="iniciar"
+              role="tab"
+            >
+              Iniciar sesión
+            </button>
+            <button
+              class="auth-pestana"
+              type="button"
+              data-modo="registrar"
+              role="tab"
+            >
+              Crear cuenta
+            </button>
+          </div>
+
+          <h2 id="tituloAuth">Bienvenido de nuevo</h2>
+          <p>Ingresá para ver tu información personal.</p>
+
+          <form class="formulario-auth" id="formularioAuth">
+            <div class="campo-auth oculto" id="campoNombre">
+              <label for="nombreAuth">Nombre</label>
+              <input
+                id="nombreAuth"
+                type="text"
+                autocomplete="name"
+                placeholder="Tu nombre"
+              />
+            </div>
+
+            <div class="campo-auth">
+              <label for="emailAuth">Correo electrónico</label>
+              <input
+                id="emailAuth"
+                type="email"
+                autocomplete="email"
+                placeholder="vos@ejemplo.com"
+                required
+              />
+            </div>
+
+            <div class="campo-auth">
+              <label for="passwordAuth">Contraseña</label>
+              <input
+                id="passwordAuth"
+                type="password"
+                autocomplete="current-password"
+                minlength="6"
+                placeholder="Mínimo 6 caracteres"
+                required
+              />
+            </div>
+
+            <button class="boton-auth" id="botonAuth" type="submit">
+              Iniciar sesión
+            </button>
+
+            <p class="mensaje-auth" id="mensajeAuth" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menú lateral -->
+    <aside class="menu-lateral elemento-app oculto" aria-label="Menú principal">
+      <div class="encabezado-menu">
+        <div class="marca">
+          <div class="marca-icono">TO</div>
+          <div>
+            <span class="marca-mini">TU ESPACIO</span>
+            <strong>Tatu Organizador</strong>
+          </div>
+        </div>
+
+        <button
+          class="boton-cerrar"
+          id="botonCerrar"
+          type="button"
+          aria-label="Ocultar menú"
+        >
+          ×
+        </button>
+      </div>
+
+      <nav class="navegacion" aria-label="Secciones del organizador">
+        <button
+          class="enlace-menu activo"
+          type="button"
+          data-vista="resumen"
+          data-titulo="Resumen"
+          data-subtitulo="Tu panorama general de hoy."
+        >
+          <span class="enlace-icono">⌂</span>
+          <span>Resumen</span>
+        </button>
+
+        <button
+          class="enlace-menu"
+          type="button"
+          data-vista="finanzas"
+          data-titulo="Finanzas"
+          data-subtitulo="Controlá ingresos, gastos y objetivos."
+        >
+          <span class="enlace-icono">$</span>
+          <span>Finanzas</span>
+        </button>
+
+        <button
+          class="enlace-menu"
+          type="button"
+          data-vista="rutina"
+          data-titulo="Rutina"
+          data-subtitulo="Organizá las tareas de tu día."
+        >
+          <span class="enlace-icono">✓</span>
+          <span>Rutina</span>
+        </button>
+
+        <button
+          class="enlace-menu"
+          type="button"
+          data-vista="gimnasio"
+          data-titulo="Gimnasio"
+          data-subtitulo="Revisá tu entrenamiento y progreso."
+        >
+          <span class="enlace-icono">◆</span>
+          <span>Gimnasio</span>
+        </button>
+
+        <button
+          class="enlace-menu"
+          type="button"
+          data-vista="alimentacion"
+          data-titulo="Alimentación"
+          data-subtitulo="Planificá tus comidas y hábitos."
+        >
+          <span class="enlace-icono">●</span>
+          <span>Alimentación</span>
+        </button>
+
+        <button
+          class="enlace-menu"
+          type="button"
+          data-vista="personalizacion"
+          data-titulo="Personalización"
+          data-subtitulo="Elegí los colores de tu espacio."
+        >
+          <span class="enlace-icono">◐</span>
+          <span>Personalizar</span>
+        </button>
+      </nav>
+
+      <div class="mensaje-menu">
+        <span>OBJETIVO DEL DÍA</span>
+        <strong>Rompete un labubu.</strong>
+      </div>
+    </aside>
+
+    <div class="fondo-menu elemento-app oculto" id="fondoMenu"></div>
+
+    <!-- Aplicación -->
+    <div class="contenido elemento-app oculto">
+      <header class="barra-superior">
+        <button
+          class="boton-menu"
+          id="botonMenu"
+          type="button"
+          aria-label="Mostrar menú"
+        >
+          ☰
+        </button>
+
+        <div class="titulo-pagina">
+          <span class="etiqueta">ORGANIZADOR PERSONAL</span>
+          <h1 id="tituloVista">Resumen</h1>
+          <p id="subtituloVista">Tu panorama general de hoy.</p>
+        </div>
+
+        <div class="selector-tema">
+          <label for="selectorTema">Apariencia</label>
+          <select id="selectorTema" aria-label="Seleccionar apariencia">
+            <option value="claro">Claro</option>
+            <option value="oscuro">Oscuro</option>
+            <option value="minimalista">Minimalista</option>
+            <option value="personalizado">Personalizado</option>
+          </select>
+        </div>
+
+        <span class="fecha">Hoy</span>
+
+        <div class="usuario-sesion">
+          <span id="usuarioEmail"></span>
+          <button class="boton-salir" id="botonSalir" type="button">
+            Salir
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <!-- Resumen -->
+        <section class="vista activa" id="resumen">
+          <div class="bienvenida">
+            <p>VIERNES · TU DÍA EN UN VISTAZO</p>
+            <h2>Todo bajo control.</h2>
+          </div>
+
+          <div class="grilla-resumen">
+            <article class="tarjeta-resumen tarjeta-finanzas">
+              <div class="tarjeta-numero">01</div>
+              <div class="tarjeta-contenido">
+                <span class="tarjeta-etiqueta">FINANZAS</span>
+                <h3>Saldo disponible</h3>
+                <strong class="numero-grande" id="saldoResumen">$ 0</strong>
+                <p>Actualizado con tus movimientos.</p>
+              </div>
+            </article>
+
+            <article class="tarjeta-resumen tarjeta-rutina">
+              <div class="tarjeta-numero">02</div>
+              <div class="tarjeta-contenido">
+                <span class="tarjeta-etiqueta">RUTINA</span>
+                <h3>Tareas de hoy</h3>
+                <strong class="numero-grande" id="tareasResumen">0 / 0</strong>
+                <div class="barra-progreso">
+                  <span id="progresoRutinaResumen" style="width: 0%"></span>
+                </div>
+                <p id="mensajeRutinaResumen">Todavía no cargaste tareas para hoy.</p>
+              </div>
+            </article>
+
+            <article class="tarjeta-resumen tarjeta-gimnasio">
+              <div class="tarjeta-numero">03</div>
+              <div class="tarjeta-contenido">
+                <span class="tarjeta-etiqueta">GIMNASIO</span>
+                <h3>Entrenamiento</h3>
+                <strong class="texto-destacado" id="entrenamientoResumen">
+                  Día libre
+                </strong>
+                <p id="detalleGimnasioResumen">
+                  No tenés ejercicios programados para hoy.
+                </p>
+              </div>
+            </article>
+
+            <article class="tarjeta-resumen tarjeta-alimentacion">
+              <div class="tarjeta-numero">04</div>
+              <div class="tarjeta-contenido">
+                <span class="tarjeta-etiqueta">ALIMENTACIÓN</span>
+                <h3>Próxima comida</h3>
+                <strong class="texto-destacado" id="proximaComidaResumen">
+                  Sin plan
+                </strong>
+                <p id="detalleAlimentacionResumen">
+                  No tenés comidas programadas para hoy.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <section class="bloque-dia">
+            <div>
+              <span class="etiqueta">ENFOQUE</span>
+              <h2>Lo importante de hoy</h2>
+            </div>
+
+            <div class="lista-enfoque">
+              <div><span>01</span> Registrar los gastos del día</div>
+              <div><span>02</span> Completar el entrenamiento</div>
+              <div><span>03</span> Preparar la cena con anticipación</div>
+            </div>
+          </section>
+        </section>
+
+        <!-- Finanzas -->
+        <section class="vista" id="finanzas">
+          <div class="encabezado-seccion">
+            <div>
+              <span class="etiqueta">CONTROL PERSONAL</span>
+              <h2>Finanzas</h2>
+              <p>Registrá tus movimientos y revisá tu balance.</p>
+            </div>
+
+            <button
+              class="boton-agregar"
+              id="botonAgregarMovimiento"
+              type="button"
+            >
+              + Agregar movimiento
+            </button>
+          </div>
+
+          <div class="resumen-financiero">
+            <article class="indicador-financiero">
+              <span>INGRESOS</span>
+              <strong id="totalIngresos">$ 0</strong>
+              <p>Total acumulado</p>
+            </article>
+
+            <article class="indicador-financiero">
+              <span>GASTOS</span>
+              <strong id="totalGastos">$ 0</strong>
+              <p>Total acumulado</p>
+            </article>
+
+            <article class="indicador-financiero indicador-principal">
+              <span>BALANCE</span>
+              <strong id="balanceFinanciero">$ 0</strong>
+              <p>Ingresos menos gastos</p>
+            </article>
+          </div>
+
+          <section class="seccion-medios-pago">
+            <div class="encabezado-medios">
+              <div>
+                <span class="etiqueta">MIS MEDIOS</span>
+                <h3>Tarjetas y cuentas</h3>
+                <p>Identificá cada medio sin guardar datos sensibles.</p>
+              </div>
+
+              <button class="boton-secundario" id="botonNuevoMedio" type="button">
+                + Agregar medio
+              </button>
+            </div>
+
+            <form class="formulario-medio oculto" id="formularioMedio">
+              <div>
+                <label for="nombreMedio">Nombre</label>
+                <input
+                  id="nombreMedio"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Ejemplo: Visa principal"
+                  required
+                />
+              </div>
+
+              <div>
+                <label for="tipoMedio">Tipo</label>
+                <select id="tipoMedio" required>
+                  <option value="tarjeta_credito">Tarjeta de crédito</option>
+                  <option value="tarjeta_debito">Tarjeta de débito</option>
+                  <option value="efectivo">Efectivo</option>
+                  <option value="billetera">Billetera virtual</option>
+                  <option value="cuenta_bancaria">Cuenta bancaria</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="ultimos4Medio">Últimos 4 dígitos</label>
+                <input
+                  id="ultimos4Medio"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="4"
+                  pattern="[0-9]{4}"
+                  placeholder="1234"
+                  required
+                />
+              </div>
+
+              <div>
+                <label for="colorMedio">Color</label>
+                <input
+                  id="colorMedio"
+                  type="color"
+                  value="#285a7b"
+                  required
+                />
+              </div>
+
+              <button class="boton-guardar-medio" type="submit">
+                Guardar medio
+              </button>
+              <p class="mensaje-medio" id="mensajeMedio" aria-live="polite"></p>
+            </form>
+
+            <div class="lista-medios-pago" id="listaMediosPago">
+              <p class="sin-medios">Todavía no agregaste medios de pago.</p>
+            </div>
+          </section>
+
+          <div class="finanzas-contenido">
+            <div class="panel-movimientos">
+              <div class="panel-titulo">
+                <div>
+                  <span class="etiqueta">HISTORIAL</span>
+                  <h3>Últimos movimientos</h3>
+                </div>
+                <span id="cantidadMovimientos">0 registros</span>
+              </div>
+
+              <div class="lista-movimientos" id="listaMovimientos"></div>
+            </div>
+
+            <aside class="panel-nuevo-movimiento">
+              <span class="etiqueta">NUEVO REGISTRO</span>
+              <h3 id="tituloFormularioMovimiento">Agregar movimiento</h3>
+
+              <form class="formulario-movimiento" id="formularioMovimiento">
+                <label for="descripcionMovimiento">Descripción</label>
+                <input
+                  id="descripcionMovimiento"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Ejemplo: Supermercado"
+                  required
+                />
+
+                <label for="montoMovimiento" id="etiquetaMontoMovimiento">
+                  Monto
+                </label>
+                <input
+                  id="montoMovimiento"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="0"
+                  required
+                />
+
+                <label for="fechaMovimiento">Fecha</label>
+                <input id="fechaMovimiento" type="date" required />
+
+                <label for="tipoMovimiento">Tipo</label>
+                <select id="tipoMovimiento" required>
+                  <option value="gasto">Gasto</option>
+                  <option value="ingreso">Ingreso</option>
+                </select>
+
+                <label for="categoriaMovimiento">Categoría</label>
+                <select id="categoriaMovimiento" required>
+                  <option value="sueldo">Sueldo</option>
+                  <option value="comida">Comida</option>
+                  <option value="transporte">Transporte</option>
+                  <option value="gimnasio">Gimnasio</option>
+                  <option value="servicios">Servicios</option>
+                  <option value="salud">Salud</option>
+                  <option value="ocio">Ocio</option>
+                  <option value="otros">Otros</option>
+                </select>
+
+                <label for="medioPagoMovimiento">Medio de pago</label>
+                <select id="medioPagoMovimiento">
+                  <option value="general">General / sin especificar</option>
+                </select>
+
+                <div class="opcion-cuotas">
+                  <label class="control-cuotas" for="compraEnCuotas">
+                    <input id="compraEnCuotas" type="checkbox" />
+                    <span>Compra en cuotas</span>
+                  </label>
+                  <p id="ayudaCuotas">
+                    Seleccioná una tarjeta de crédito para habilitar esta opción.
+                  </p>
+                </div>
+
+                <div class="campos-cuotas oculto" id="camposCuotas">
+                  <label for="cantidadCuotas">Cantidad de cuotas</label>
+                  <input
+                    id="cantidadCuotas"
+                    type="number"
+                    min="2"
+                    max="60"
+                    value="2"
+                  />
+                  <p class="resumen-cuotas" id="resumenCuotas">
+                    Ingresá el monto total para calcular las cuotas.
+                  </p>
+                </div>
+
+                <div class="acciones-formulario-movimiento">
+                  <button
+                    class="boton-guardar-movimiento"
+                    id="botonGuardarMovimiento"
+                    type="submit"
+                  >
+                    Guardar movimiento
+                  </button>
+                  <button
+                    class="boton-cancelar-edicion oculto"
+                    id="botonCancelarEdicion"
+                    type="button"
+                  >
+                    Cancelar edición
+                  </button>
+                </div>
+              </form>
+            </aside>
+          </div>
+
+          <section class="panel-filtros">
+            <div class="panel-filtros-titulo">
+              <div>
+                <span class="etiqueta">BÚSQUEDA</span>
+                <h3>Filtrar movimientos</h3>
+              </div>
+
+              <button
+                class="boton-limpiar-filtros"
+                id="botonLimpiarFiltros"
+                type="button"
+              >
+                Limpiar filtros
+              </button>
+            </div>
+
+            <div class="grilla-filtros">
+              <div>
+                <label for="filtroMes">Mes</label>
+                <input id="filtroMes" type="month" />
+              </div>
+
+              <div>
+                <label for="filtroTipo">Tipo</label>
+                <select id="filtroTipo">
+                  <option value="todos">Todos</option>
+                  <option value="ingreso">Ingresos</option>
+                  <option value="gasto">Gastos</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="filtroCategoria">Categoría</label>
+                <select id="filtroCategoria">
+                  <option value="todas">Todas</option>
+                  <option value="sueldo">Sueldo</option>
+                  <option value="comida">Comida</option>
+                  <option value="transporte">Transporte</option>
+                  <option value="gimnasio">Gimnasio</option>
+                  <option value="servicios">Servicios</option>
+                  <option value="salud">Salud</option>
+                  <option value="ocio">Ocio</option>
+                  <option value="otros">Otros</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="filtroMedio">Medio de pago</label>
+                <select id="filtroMedio">
+                  <option value="todos">Todos</option>
+                  <option value="general">General / sin especificar</option>
+                </select>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- Secciones que se completarán más adelante -->
+        <section class="vista" id="rutina">
+          <div class="encabezado-seccion">
+            <div>
+              <span class="etiqueta">ORGANIZACIÓN DIARIA</span>
+              <h2>Rutina</h2>
+              <p>Planificá tus tareas y seguí el progreso de cada día.</p>
+            </div>
+
+            <button
+              class="boton-agregar"
+              id="botonAgregarTarea"
+              type="button"
+            >
+              + Agregar tarea
+            </button>
+          </div>
+
+          <div class="resumen-rutina">
+            <article class="indicador-rutina indicador-rutina-principal">
+              <span>PROGRESO DEL DÍA</span>
+              <strong id="porcentajeRutina">0%</strong>
+              <div class="barra-progreso-rutina">
+                <span id="barraProgresoRutina" style="width: 0%"></span>
+              </div>
+            </article>
+
+            <article class="indicador-rutina">
+              <span>COMPLETADAS</span>
+              <strong id="tareasCompletadas">0</strong>
+              <p id="textoTareasCompletadas">Ninguna tarea terminada</p>
+            </article>
+
+            <article class="indicador-rutina">
+              <span>PENDIENTES</span>
+              <strong id="tareasPendientes">0</strong>
+              <p id="textoTareasPendientes">Tu día está libre</p>
+            </article>
+          </div>
+
+          <div class="rutina-contenido">
+            <section class="panel-tareas">
+              <div class="panel-tareas-encabezado">
+                <div>
+                  <span class="etiqueta">AGENDA</span>
+                  <h3 id="tituloDiaRutina">Tareas de hoy</h3>
+                </div>
+
+                <div class="selector-fecha-rutina">
+                  <input
+                    id="fechaRutinaSeleccionada"
+                    type="date"
+                    aria-label="Fecha de la rutina"
+                  />
+                  <button id="botonHoyRutina" type="button">Hoy</button>
+                </div>
+              </div>
+
+              <div class="filtros-rutina">
+                <div>
+                  <label for="filtroEstadoTarea">Estado</label>
+                  <select id="filtroEstadoTarea">
+                    <option value="todas">Todas</option>
+                    <option value="pendientes">Pendientes</option>
+                    <option value="completadas">Completadas</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="filtroCategoriaTarea">Categoría</label>
+                  <select id="filtroCategoriaTarea">
+                    <option value="todas">Todas</option>
+                    <option value="personal">Personal</option>
+                    <option value="trabajo">Trabajo</option>
+                    <option value="salud">Salud</option>
+                    <option value="estudio">Estudio</option>
+                    <option value="hogar">Hogar</option>
+                    <option value="otro">Otra</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="lista-tareas" id="listaTareas">
+                <p class="sin-tareas">Todavía no cargaste tareas para este día.</p>
+              </div>
+            </section>
+
+            <aside class="panel-formulario-tarea">
+              <span class="etiqueta">NUEVA ACTIVIDAD</span>
+              <h3 id="tituloFormularioTarea">Agregar tarea</h3>
+
+              <form class="formulario-tarea" id="formularioTarea">
+                <label for="nombreTarea">Tarea</label>
+                <input
+                  id="nombreTarea"
+                  type="text"
+                  maxlength="120"
+                  autocomplete="off"
+                  placeholder="Ejemplo: Preparar el almuerzo"
+                  required
+                />
+
+                <label for="fechaTarea">Fecha</label>
+                <input id="fechaTarea" type="date" required />
+
+                <label for="horaTarea">Horario opcional</label>
+                <input id="horaTarea" type="time" />
+
+                <label for="categoriaTarea">Categoría</label>
+                <select id="categoriaTarea" required>
+                  <option value="personal">Personal</option>
+                  <option value="trabajo">Trabajo</option>
+                  <option value="salud">Salud</option>
+                  <option value="estudio">Estudio</option>
+                  <option value="hogar">Hogar</option>
+                  <option value="otro">Otra</option>
+                </select>
+
+                <label for="prioridadTarea">Prioridad</label>
+                <select id="prioridadTarea" required>
+                  <option value="media">Media</option>
+                  <option value="alta">Alta</option>
+                  <option value="baja">Baja</option>
+                </select>
+
+                <div class="acciones-formulario-tarea">
+                  <button
+                    class="boton-guardar-tarea"
+                    id="botonGuardarTarea"
+                    type="submit"
+                  >
+                    Guardar tarea
+                  </button>
+                  <button
+                    class="boton-cancelar-tarea oculto"
+                    id="botonCancelarTarea"
+                    type="button"
+                  >
+                    Cancelar edición
+                  </button>
+                </div>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+        <section class="vista" id="gimnasio">
+          <div class="encabezado-seccion">
+            <div>
+              <span class="etiqueta">PLAN DE ENTRENAMIENTO</span>
+              <h2>Gimnasio</h2>
+              <p>Organizá ejercicios, series, repeticiones y cargas.</p>
+            </div>
+
+            <button
+              class="boton-agregar"
+              id="botonAgregarEjercicio"
+              type="button"
+            >
+              + Agregar ejercicio
+            </button>
+          </div>
+
+          <div class="resumen-gimnasio">
+            <article class="indicador-gimnasio indicador-gimnasio-principal">
+              <span>PROGRESO</span>
+              <strong id="porcentajeGimnasio">0%</strong>
+              <div class="barra-progreso-gimnasio">
+                <span id="barraProgresoGimnasio" style="width: 0%"></span>
+              </div>
+            </article>
+
+            <article class="indicador-gimnasio">
+              <span>EJERCICIOS LISTOS</span>
+              <strong id="ejerciciosCompletados">0 / 0</strong>
+              <p id="textoEjerciciosCompletados">Sin entrenamiento programado</p>
+            </article>
+
+            <article class="indicador-gimnasio">
+              <span>SERIES TOTALES</span>
+              <strong id="seriesTotales">0</strong>
+              <p id="textoSeriesTotales">Todavía no agregaste ejercicios</p>
+            </article>
+          </div>
+
+          <div class="gimnasio-contenido">
+            <section class="panel-ejercicios">
+              <div class="panel-ejercicios-encabezado">
+                <div>
+                  <span class="etiqueta">ENTRENAMIENTO</span>
+                  <h3 id="tituloDiaGimnasio">Ejercicios de hoy</h3>
+                </div>
+
+                <div class="selector-fecha-gimnasio">
+                  <input
+                    id="fechaGimnasioSeleccionada"
+                    type="date"
+                    aria-label="Fecha del entrenamiento"
+                  />
+                  <button id="botonHoyGimnasio" type="button">Hoy</button>
+                </div>
+              </div>
+
+              <div class="filtros-gimnasio">
+                <div>
+                  <label for="filtroEstadoEjercicio">Estado</label>
+                  <select id="filtroEstadoEjercicio">
+                    <option value="todos">Todos</option>
+                    <option value="pendientes">Pendientes</option>
+                    <option value="completados">Completados</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="filtroGrupoEjercicio">Grupo muscular</label>
+                  <select id="filtroGrupoEjercicio">
+                    <option value="todos">Todos</option>
+                    <option value="pecho">Pecho</option>
+                    <option value="espalda">Espalda</option>
+                    <option value="piernas">Piernas</option>
+                    <option value="hombros">Hombros</option>
+                    <option value="biceps">Bíceps</option>
+                    <option value="triceps">Tríceps</option>
+                    <option value="core">Core</option>
+                    <option value="cardio">Cardio</option>
+                    <option value="cuerpo_completo">Cuerpo completo</option>
+                    <option value="otro">Otro</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="lista-ejercicios" id="listaEjercicios">
+                <p class="sin-ejercicios">
+                  Todavía no agregaste ejercicios para este día.
+                </p>
+              </div>
+            </section>
+
+            <aside class="panel-formulario-ejercicio">
+              <span class="etiqueta">NUEVO EJERCICIO</span>
+              <h3 id="tituloFormularioEjercicio">Agregar ejercicio</h3>
+
+              <form class="formulario-ejercicio" id="formularioEjercicio">
+                <label for="nombreEjercicio">Ejercicio</label>
+                <input
+                  id="nombreEjercicio"
+                  type="text"
+                  maxlength="120"
+                  autocomplete="off"
+                  placeholder="Ejemplo: Press de banca"
+                  required
+                />
+
+                <label for="fechaEjercicio">Fecha</label>
+                <input id="fechaEjercicio" type="date" required />
+
+                <label for="grupoEjercicio">Grupo muscular</label>
+                <select id="grupoEjercicio" required>
+                  <option value="pecho">Pecho</option>
+                  <option value="espalda">Espalda</option>
+                  <option value="piernas">Piernas</option>
+                  <option value="hombros">Hombros</option>
+                  <option value="biceps">Bíceps</option>
+                  <option value="triceps">Tríceps</option>
+                  <option value="core">Core</option>
+                  <option value="cardio">Cardio</option>
+                  <option value="cuerpo_completo">Cuerpo completo</option>
+                  <option value="otro">Otro</option>
+                </select>
+
+                <label for="seriesEjercicio">Series</label>
+                <input
+                  id="seriesEjercicio"
+                  type="number"
+                  min="1"
+                  max="20"
+                  value="3"
+                  required
+                />
+
+                <label for="repeticionesEjercicio">Repeticiones</label>
+                <input
+                  id="repeticionesEjercicio"
+                  type="text"
+                  maxlength="20"
+                  autocomplete="off"
+                  placeholder="Ejemplo: 8-12"
+                  required
+                />
+
+                <label for="pesoEjercicio">Peso opcional (kg)</label>
+                <input
+                  id="pesoEjercicio"
+                  type="number"
+                  min="0"
+                  step="0.5"
+                  placeholder="0"
+                />
+
+                <div class="acciones-formulario-ejercicio">
+                  <button
+                    class="boton-guardar-ejercicio"
+                    id="botonGuardarEjercicio"
+                    type="submit"
+                  >
+                    Guardar ejercicio
+                  </button>
+                  <button
+                    class="boton-cancelar-ejercicio oculto"
+                    id="botonCancelarEjercicio"
+                    type="button"
+                  >
+                    Cancelar edición
+                  </button>
+                </div>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+        <section class="vista" id="alimentacion">
+          <div class="encabezado-seccion">
+            <div>
+              <span class="etiqueta">PLAN DIARIO</span>
+              <h2>Alimentación</h2>
+              <p>Planificá qué comer, tus horarios y objetivos nutricionales.</p>
+            </div>
+
+            <button
+              class="boton-agregar"
+              id="botonAgregarComida"
+              type="button"
+            >
+              + Agregar comida
+            </button>
+          </div>
+
+          <div class="resumen-alimentacion">
+            <article
+              class="indicador-alimentacion indicador-alimentacion-principal"
+            >
+              <span>PROGRESO DEL PLAN</span>
+              <strong id="porcentajeAlimentacion">0%</strong>
+              <div class="barra-progreso-alimentacion">
+                <span id="barraProgresoAlimentacion" style="width: 0%"></span>
+              </div>
+            </article>
+
+            <article class="indicador-alimentacion">
+              <span>COMIDAS REALIZADAS</span>
+              <strong id="comidasConsumidas">0 / 0</strong>
+              <p id="textoComidasConsumidas">Sin comidas programadas</p>
+            </article>
+
+            <article class="indicador-alimentacion">
+              <span>CALORÍAS PLANIFICADAS</span>
+              <strong id="caloriasPlanificadas">0</strong>
+              <p id="textoCaloriasPlanificadas">Información opcional</p>
+            </article>
+          </div>
+
+          <div class="alimentacion-contenido">
+            <section class="panel-comidas">
+              <div class="panel-comidas-encabezado">
+                <div>
+                  <span class="etiqueta">MENÚ DEL DÍA</span>
+                  <h3 id="tituloDiaAlimentacion">Comidas de hoy</h3>
+                </div>
+
+                <div class="selector-fecha-alimentacion">
+                  <input
+                    id="fechaAlimentacionSeleccionada"
+                    type="date"
+                    aria-label="Fecha del plan de alimentación"
+                  />
+                  <button id="botonHoyAlimentacion" type="button">Hoy</button>
+                </div>
+              </div>
+
+              <div class="filtros-alimentacion">
+                <div>
+                  <label for="filtroEstadoComida">Estado</label>
+                  <select id="filtroEstadoComida">
+                    <option value="todas">Todas</option>
+                    <option value="pendientes">Pendientes</option>
+                    <option value="consumidas">Realizadas</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="filtroTipoComida">Tipo de comida</label>
+                  <select id="filtroTipoComida">
+                    <option value="todas">Todas</option>
+                    <option value="desayuno">Desayuno</option>
+                    <option value="media_manana">Media mañana</option>
+                    <option value="almuerzo">Almuerzo</option>
+                    <option value="merienda">Merienda</option>
+                    <option value="cena">Cena</option>
+                    <option value="snack">Snack</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="lista-comidas" id="listaComidas">
+                <p class="sin-comidas">
+                  Todavía no agregaste comidas para este día.
+                </p>
+              </div>
+            </section>
+
+            <aside class="panel-formulario-comida">
+              <span class="etiqueta">NUEVA COMIDA</span>
+              <h3 id="tituloFormularioComida">Agregar comida</h3>
+
+              <form class="formulario-comida" id="formularioComida">
+                <label for="nombreComida">¿Qué vas a comer?</label>
+                <input
+                  id="nombreComida"
+                  type="text"
+                  maxlength="160"
+                  autocomplete="off"
+                  placeholder="Ejemplo: Pollo con arroz y ensalada"
+                  required
+                />
+
+                <label for="fechaComida">Fecha</label>
+                <input id="fechaComida" type="date" required />
+
+                <label for="horaComida">Horario opcional</label>
+                <input id="horaComida" type="time" />
+
+                <label for="tipoComida">Tipo de comida</label>
+                <select id="tipoComida" required>
+                  <option value="desayuno">Desayuno</option>
+                  <option value="media_manana">Media mañana</option>
+                  <option value="almuerzo">Almuerzo</option>
+                  <option value="merienda">Merienda</option>
+                  <option value="cena">Cena</option>
+                  <option value="snack">Snack</option>
+                </select>
+
+                <label for="caloriasComida">Calorías opcionales</label>
+                <input
+                  id="caloriasComida"
+                  type="number"
+                  min="0"
+                  max="5000"
+                  step="1"
+                  placeholder="Ejemplo: 550"
+                />
+
+                <label for="proteinasComida">Proteína opcional (g)</label>
+                <input
+                  id="proteinasComida"
+                  type="number"
+                  min="0"
+                  max="500"
+                  step="0.1"
+                  placeholder="Ejemplo: 35"
+                />
+
+                <div class="acciones-formulario-comida">
+                  <button
+                    class="boton-guardar-comida"
+                    id="botonGuardarComida"
+                    type="submit"
+                  >
+                    Guardar comida
+                  </button>
+                  <button
+                    class="boton-cancelar-comida oculto"
+                    id="botonCancelarComida"
+                    type="button"
+                  >
+                    Cancelar edición
+                  </button>
+                </div>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Personalización -->
+        <section class="vista" id="personalizacion">
+          <div class="encabezado-seccion">
+            <div>
+              <span class="etiqueta">TU ESTILO</span>
+              <h2>Personalización</h2>
+              <p>Elegí una combinación propia y guardala en tu cuenta.</p>
+            </div>
+
+            <button
+              class="boton-restaurar-colores"
+              id="botonRestaurarColores"
+              type="button"
+            >
+              Restaurar colores
+            </button>
+          </div>
+
+          <div class="personalizacion-contenido">
+            <form
+              class="panel-personalizacion"
+              id="formularioPersonalizacion"
+            >
+              <div class="panel-personalizacion-titulo">
+                <span class="etiqueta">MIS COLORES</span>
+                <h3>Armá tu paleta</h3>
+                <p>
+                  La vista previa cambia mientras elegís. El sitio completo
+                  se actualiza cuando guardás.
+                </p>
+              </div>
+
+              <div class="grilla-colores">
+                <label class="control-color" for="colorPrincipalUsuario">
+                  <span>
+                    <strong>Color principal</strong>
+                    <small>Menú, balance y elementos destacados.</small>
+                  </span>
+                  <span class="selector-color">
+                    <input
+                      id="colorPrincipalUsuario"
+                      type="color"
+                      value="#285a7b"
+                    />
+                    <output id="valorColorPrincipal">#285A7B</output>
+                  </span>
+                </label>
+
+                <label class="control-color" for="colorSecundarioUsuario">
+                  <span>
+                    <strong>Color secundario</strong>
+                    <small>Gimnasio, progreso y detalles complementarios.</small>
+                  </span>
+                  <span class="selector-color">
+                    <input
+                      id="colorSecundarioUsuario"
+                      type="color"
+                      value="#8b7cdd"
+                    />
+                    <output id="valorColorSecundario">#8B7CDD</output>
+                  </span>
+                </label>
+
+                <label class="control-color" for="colorBotonesUsuario">
+                  <span>
+                    <strong>Botones y acentos</strong>
+                    <small>Acciones principales y textos decorativos.</small>
+                  </span>
+                  <span class="selector-color">
+                    <input
+                      id="colorBotonesUsuario"
+                      type="color"
+                      value="#4b5563"
+                    />
+                    <output id="valorColorBotones">#4B5563</output>
+                  </span>
+                </label>
+
+                <label class="control-color" for="colorFondoUsuario">
+                  <span>
+                    <strong>Fondo general</strong>
+                    <small>Usá un tono claro para conservar la lectura.</small>
+                  </span>
+                  <span class="selector-color">
+                    <input
+                      id="colorFondoUsuario"
+                      type="color"
+                      value="#f6f3ed"
+                    />
+                    <output id="valorColorFondo">#F6F3ED</output>
+                  </span>
+                </label>
+              </div>
+
+              <div class="acciones-personalizacion">
+                <button
+                  class="boton-guardar-personalizacion"
+                  id="botonGuardarPersonalizacion"
+                  type="submit"
+                >
+                  Guardar y aplicar
+                </button>
+                <button
+                  class="boton-descartar-personalizacion"
+                  id="botonDescartarPersonalizacion"
+                  type="button"
+                >
+                  Descartar cambios
+                </button>
+              </div>
+            </form>
+
+            <aside
+              class="panel-vista-previa"
+              id="vistaPreviaPersonalizacion"
+            >
+              <div class="vista-previa-encabezado">
+                <div>
+                  <span>VISTA PREVIA</span>
+                  <strong>Tu organizador</strong>
+                </div>
+                <span class="vista-previa-punto"></span>
+              </div>
+
+              <div class="vista-previa-tarjetas">
+                <article class="vista-previa-principal">
+                  <span>BALANCE</span>
+                  <strong>$ 125.000</strong>
+                  <small>Todo bajo control</small>
+                </article>
+
+                <article class="vista-previa-secundaria">
+                  <span>PROGRESO</span>
+                  <strong>75%</strong>
+                  <div><span></span></div>
+                </article>
+              </div>
+
+              <button class="vista-previa-boton" type="button">
+                Acción principal
+              </button>
+
+              <p
+                class="mensaje-personalizacion"
+                id="mensajePersonalizacion"
+                aria-live="polite"
+              ></p>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
